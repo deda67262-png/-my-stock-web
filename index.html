@@ -1,24 +1,33 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>股票形態母機 - 分析系統</title>
+    <title>⚙️ 形態母機 📈</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://s3.tradingview.com/tv.js"></script>
     <style>
-        body { font-family: sans-serif; background: #1a1a1a; color: #fff; text-align: center; }
-        .box { border: 1px solid #444; padding: 20px; margin: 10px; border-radius: 8px; }
-        .btn { background: #238636; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
-        h1 { color: #f0b90b; }
+        body { background: #000; color: #f0b90b; text-align: center; margin: 0; font-family: sans-serif; }
+        .header { padding: 20px; background: #111; border-bottom: 2px solid #f0b90b; }
+        #chart-container { height: 500px; margin: 10px; border: 1px solid #444; }
+        .btn { padding: 15px 30px; background: #f0b90b; color: #000; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin: 15px; cursor: pointer; }
     </style>
 </head>
 <body>
-    <h1>股票形態分析系統 v1.0</h1>
-    <div class="box">
-        <p>當前監控：A股連板形態分析</p>
-        <button class="btn" onclick="alert('正在啟動K線形狀相似度掃描...')">啟動相似度匹配</button>
+    <div class="header"><h1>⚙️ 形態母機：連板基因掃描</h1></div>
+    <div class="control-panel">
+        <button class="btn" onclick="loadStock('SSE:600519')">加載：今日龍頭</button>
+        <button class="btn" onclick="loadStock('SZSE:000001')">加載：平安銀行</button>
     </div>
-    <div class="box" id="kline-area">
-        <p style="color: #888;">[ 圖表加載區域：待對接實時行情接口 ]</p>
+    <div id="chart-container">
+        <p style="padding-top: 150px; color: #666;">等待指令...請點擊按鈕查看K線</p>
     </div>
+    <script>
+        function loadStock(code) {
+            new TradingView.widget({
+                "autosize": true, "symbol": code, "interval": "D", "timezone": "Asia/Shanghai",
+                "theme": "dark", "style": "1", "locale": "zh_CN", "container_id": "chart-container"
+            });
+        }
+    </script>
 </body>
 </html>
