@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>股票形態母機 - 分析系統</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: #fff; text-align: center; }
+        .box { border: 1px solid #444; padding: 20px; margin: 10px; border-radius: 8px; }
+        .btn { background: #238636; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        h1 { color: #f0b90b; }
+    </style>
+</head>
+<body>
+    <h1>股票形態分析系統 v1.0</h1>
+    <div class="box">
+        <p>當前監控：A股連板形態分析</p>
+        <button class="btn" onclick="alert('正在啟動K線形狀相似度掃描...')">啟動相似度匹配</button>
+    </div>
+    <div class="box" id="kline-area">
+        <p style="color: #888;">[ 圖表加載區域：待對接實時行情接口 ]</p>
+    </div>
+</body>
+</html>
