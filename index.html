@@ -1,31 +1,62 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>⚙️ 形態母機 📈</title>
+    <title>⚙️ 形態母機：全能搜索版 📈</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://s3.tradingview.com/tv.js"></script>
     <style>
         body { background: #000; color: #f0b90b; text-align: center; margin: 0; font-family: sans-serif; }
         .header { padding: 20px; background: #111; border-bottom: 2px solid #f0b90b; }
-        #chart-container { height: 500px; margin: 10px; border: 1px solid #444; }
-        .btn { padding: 12px 24px; background: #f0b90b; color: #000; border: none; border-radius: 5px; font-weight: bold; margin: 10px; cursor: pointer; }
+        .search-box { padding: 20px; background: #222; }
+        input { padding: 12px; width: 60%; border-radius: 5px; border: 1px solid #f0b90b; background: #333; color: #fff; font-size: 16px; }
+        .btn { padding: 12px 24px; background: #f0b90b; color: #000; border: none; border-radius: 5px; font-weight: bold; margin-left: 10px; cursor: pointer; }
+        #chart-container { height: 600px; margin: 10px; border: 1px solid #444; }
+        .tips { color: #888; font-size: 12px; margin-top: 10px; }
     </style>
 </head>
 <body>
-    <div class="header"><h1>⚙️ 形態母機：基因掃描</h1></div>
-    <div class="control-panel">
-        <button class="btn" onclick="loadStock('SSE:600519')">加載：今日龍頭</button>
-        <button class="btn" onclick="loadStock('SZSE:000001')">加載：平安銀行</button>
+    <div class="header"><h1>⚙️ 形態母機：全能搜索</h1></div>
+    
+    <div class="search-box">
+        <input type="text" id="stockCode" placeholder="輸入代碼，如 600519">
+        <button class="btn" onclick="searchStock()">掃描形態</button>
+        <p class="tips">提示：輸入6開頭為滬市，0或3開頭為深市</p>
     </div>
+
     <div id="chart-container">
-        <p style="padding-top: 150px; color: #666;">等待指令...請點擊上方按鈕</p>
+        <p style="padding-top: 200px; color: #666;">請輸入股票代碼開始掃描...</p>
     </div>
+
     <script>
-        function loadStock(code) {
+        function searchStock() {
+            var code = document.getElementById('stockCode').value.trim();
+            if(code.length !== 6) {
+                alert("請輸入6位股票代碼");
+                return;
+            }
+            
+            var prefix = "";
+            if(code.startsWith('6') || code.startsWith('9')) {
+                prefix = "SSE:"; // 上海
+            } else {
+                prefix = "SZSE:"; // 深圳
+            }
+            
             new TradingView.widget({
-                "autosize": true, "symbol": code, "interval": "D", "timezone": "Asia/Shanghai",
-                "theme": "dark", "style": "1", "locale": "zh_CN", "container_id": "chart-container"
+                "autosize": true,
+                "symbol": prefix + code,
+                "interval": "D",
+                "timezone": "Asia/Shanghai",
+                "theme": "dark",
+                "style": "1",
+                "locale": "zh_CN",
+                "container_id": "chart-container",
+                "enable_publishing": false,
+                "hide_side_toolbar": false,
+                "allow_symbol_change": true,
+                "details": true
             });
         }
     </script>
